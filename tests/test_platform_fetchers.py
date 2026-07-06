@@ -9,7 +9,7 @@ from unittest import mock
 
 from helpers import load_fixture
 
-from lib import instagram, tiktok, x, youtube
+from lib import instagram, linkedin, tiktok, x, youtube
 
 
 class XFetcherTests(unittest.TestCase):
@@ -250,6 +250,73 @@ class YouTubeFetcherTests(unittest.TestCase):
             self.assertIsNone(youtube.fetch_transcript("https://youtu.be/x", "key"))
         with mock.patch.object(youtube, "sc_get", return_value={"transcript": []}):
             self.assertIsNone(youtube.fetch_transcript("https://youtu.be/x", "key"))
+
+
+class LinkedInFetcherTests(unittest.TestCase):
+    def test_fetch_profile_enriches_recent_posts(self):
+        # Profile lookup first, then one post lookup per recentPosts entry.
+        responses = [
+            load_fixture("linkedin_profile"),
+            load_fixture("linkedin_post"),
+            load_fixture("linkedin_post"),
+        ]
+        with mock.patch.object(linkedin, "sc_get", side_effect=responses):
+            posts = linkedin.fetch_profile("acme", "key")
+        self.assertEqual(2, len(posts))
+        p = posts[0]
+        self.assertEqual("linkedin", p["platform"])
+        self.assertEqual("Acme Founder", p["author"])
+        self.assertEqual("2026-03-20", p["date"])
+        self.assertEqual(240, p["engagement"]["likes"])
+        self.assertEqual(12, p["engagement"]["comments"])
+
+    def test_fetch_profile_keeps_preview_when_enrichment_fails(self):
+        responses = [load_fixture("linkedin_profile"), None, None]
+        with mock.patch.object(linkedin, "sc_get", side_effect=responses):
+            posts = linkedin.fetch_profile("acme", "key")
+        self.assertEqual(2, len(posts))
+        p = posts[0]
+        self.assertEqual("How we automated our invoicing end to end…", p["text"])
+        self.assertEqual("acme", p["author"])
+        self.assertIsNone(p["date"])
+        self.assertEqual(0, p["engagement"]["likes"])
+
+    def test_fetch_profile_empty_on_none(self):
+        with mock.patch.object(linkedin, "sc_get", return_value=None):
+            self.assertEqual([], linkedin.fetch_profile("acme", "key"))
+
+    def test_fetch_post_normalizes(self):
+        with mock.patch.object(linkedin, "sc_get", return_value=load_fixture("linkedin_post")):
+            p = linkedin.fetch_post("https://www.linkedin.com/posts/acme_automation-activity-100-abcd", "key")
+        self.assertEqual("linkedin", p["platform"])
+        self.assertIn("invoicing end to end", p["text"])
+        self.assertEqual("Acme Founder", p["author"])
+        self.assertEqual("2026-03-20", p["date"])
+        self.assertEqual(240, p["engagement"]["likes"])
+
+    def test_fetch_post_title_prepended_for_articles(self):
+        resp = {"name": "My Article", "description": "Body text here.",
+                "likeCount": 1, "commentCount": 0, "datePublished": "2026-01-02T00:00:00.000+00:00"}
+        with mock.patch.object(linkedin, "sc_get", return_value=resp):
+            p = linkedin.fetch_post("https://www.linkedin.com/pulse/my-article-acme", "key")
+        self.assertEqual("My Article\nBody text here.", p["text"])
+
+    def test_fetch_comments_from_post_response(self):
+        with mock.patch.object(linkedin, "sc_get", return_value=load_fixture("linkedin_post")):
+            comments = linkedin.fetch_comments("https://www.linkedin.com/posts/acme_automation-activity-100-abcd", "key")
+        self.assertEqual(1, len(comments))
+        self.assertEqual("Jane Doe", comments[0]["author"])
+        self.assertEqual("Love this breakdown!", comments[0]["text"])
+
+    def test_transcript_joins_segments(self):
+        resp = {"transcript": [{"text": "hello"}, {"text": "world"}]}
+        with mock.patch.object(linkedin, "sc_get", return_value=resp):
+            self.assertEqual("hello world", linkedin.fetch_transcript("https://www.linkedin.com/posts/x", "key"))
+
+    def test_transcript_none_on_empty(self):
+        with mock.patch.object(linkedin, "sc_get", return_value=None):
+            self.assertIsNone(linkedin.fetch_transcript("https://www.linkedin.com/posts/x", "key"))
+
 
 
 if __name__ == "__main__":

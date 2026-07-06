@@ -1,0 +1,22 @@
+{
+  "success": true,
+  "url": "https://www.linkedin.com/posts/acme_automation-activity-100-abcd",
+  "name": "",
+  "headline": "",
+  "commentCount": 12,
+  "likeCount": 240,
+  "datePublished": "2026-03-20T09:15:00.000+00:00",
+  "description": "How we automated our invoicing end to end — the full breakdown.",
+  "author": {
+    "name": "Acme Founder",
+    "url": "https://www.linkedin.com/in/acme",
+    "followers": 12345
+  },
+  "comments": [
+    {
+      "author": "Jane Doe",
+      "text": "Love this breakdown!",
+      "linkedinUrl": "https://uk.linkedin.com/in/janedoe"
+    }
+  ]
+}

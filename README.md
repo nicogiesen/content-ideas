@@ -2,7 +2,7 @@
 
 ![content-ideas hero](hero.png)
 
-**An AI content idea generator that does your morning research for you — it reads what's working across X, Instagram, TikTok, and YouTube, then hands you a daily "For You" feed of content ideas framed against your own brand.**
+**An AI content idea generator that does your morning research for you — it reads what's working across X, Instagram, TikTok, YouTube, and LinkedIn, then hands you a daily "For You" feed of content ideas framed against your own brand.**
 
 I built this for my own YouTube channel and used it to grow from 700 to over 10,000 subscribers in three months. It's not just for YouTubers — it's for anyone who has to keep producing content: creators, businesses and marketers, personal brands, founders, agencies, newsletter and podcast writers. If your week starts with "what should I make next?", this skill is for you.
 
@@ -20,7 +20,7 @@ npx skills add bradautomates/content-ideas -g
 
 More install options (claude.ai web, manual) in the [Install](#install) section below.
 
-One [ScrapeCreators](https://scrapecreators.com) API key covers all four platforms — X, Instagram, TikTok, and YouTube (including transcripts). 100 free calls, no card. Nothing else to install: the runtime is pure Python stdlib.
+One [ScrapeCreators](https://scrapecreators.com) API key covers all five platforms — X, Instagram, TikTok, YouTube, and LinkedIn (including transcripts). 100 free calls, no card. Nothing else to install: the runtime is pure Python stdlib.
 
 ---
 
@@ -63,7 +63,7 @@ The personalization is the point. Before it recommends anything, it studies your
 - **It reads the comments, not just the metrics.** It pulls all the comments off competitors' posts and analyzes them for the questions, requests, and arguments that point straight at your next angle.
 - **It gets smarter every run.** Upvote and downvote anything in the feed; reactions feed a self-improving loop that sharpens what it surfaces over time.
 - **It's honest about its lane.** It replaces the research-and-aggregation grind and gives you starting points, not finished scripts. The creative call stays yours.
-- **Four platforms today, more coming.** Reads X, Instagram, TikTok, and YouTube through one API key, with more platforms coming soon.
+- **Five platforms today, more coming.** Reads X, Instagram, TikTok, YouTube, and LinkedIn through one API key, with more platforms coming soon.
 
 ## How it works
 
@@ -77,6 +77,7 @@ The personalization is the point. Before it recommends anything, it studies your
 ### Platform notes
 
 - **X / Twitter is top-tweets, not recent.** The ScrapeCreators X endpoint has no "latest" sort — it returns an account's most *popular* tweets, which the recency window then filters down. So for X you only ever see recent tweets that are *also* high-engagement; an ordinary recent tweet won't appear. The other three platforms (Instagram, TikTok, YouTube) are fetched newest-first, so their feeds reflect everything posted in the window. Practically, expect X to be sparser and skewed toward an account's hits.
+- **LinkedIn profile fetches cost extra credits.** The LinkedIn profile endpoint returns recent posts without dates or engagement, so each post is enriched with a follow-up post lookup — a profile fetch costs 1 + N credits (N capped at 8). Comments come free with the post lookup's response shape, but reading them via the comment stage is a fresh post call.
 - **X has no comments or transcripts.** There are no comment or transcript endpoints for X, so X posts are text-only — the comment-reading and transcript analysis only apply to Instagram, TikTok, and YouTube.
 
 ## The feed
@@ -136,7 +137,7 @@ The CLI discovers the skill from `SKILL.md` and honors `.codex-plugin/plugin.jso
 
 The first `/content-ideas` walks you through setup — no separate install step:
 
-1. **API key.** Grab a free [ScrapeCreators](https://scrapecreators.com) key (100 calls, no card) and the skill stores it in `~/.config/content/.env` (one key covers all four platforms).
+1. **API key.** Grab a free [ScrapeCreators](https://scrapecreators.com) key (100 calls, no card) and the skill stores it in `~/.config/content/.env` (one key covers all five platforms).
 2. **Your profile.** Share your own handles and the skill scrapes them over a full quarter to characterize your niche, pillars, and voice — the basis for every idea afterward.
 3. **Tracked competitors.** Add the creators you want to watch, per platform.
 

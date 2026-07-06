@@ -12,6 +12,8 @@ def detect_platform(url):
         return "tiktok"
     if "youtube.com/" in url_lower or "youtu.be/" in url_lower:
         return "youtube"
+    if "linkedin.com/" in url_lower:
+        return "linkedin"
     return None
 
 
@@ -40,6 +42,18 @@ def extract_handle_from_url(url, platform):
             for p in url.split("/"):
                 if p.startswith("@"):
                     return p.lstrip("@")
+            return None
+        if platform == "linkedin":
+            # https://www.linkedin.com/in/handle/ or
+            # https://www.linkedin.com/posts/handle_slug-activity-123-xyz
+            parts = url.rstrip("/").split("/")
+            if "in" in parts:
+                idx = parts.index("in")
+                return parts[idx + 1] if idx + 1 < len(parts) else None
+            if "posts" in parts:
+                idx = parts.index("posts")
+                if idx + 1 < len(parts):
+                    return parts[idx + 1].split("_")[0]
             return None
     except (StopIteration, IndexError):
         return None

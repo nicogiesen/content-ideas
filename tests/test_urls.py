@@ -12,6 +12,7 @@ class DetectPlatformTests(unittest.TestCase):
         self.assertEqual("instagram", urls.detect_platform("https://www.instagram.com/u/p/AB/"))
         self.assertEqual("tiktok", urls.detect_platform("https://www.tiktok.com/@u/video/9"))
         self.assertEqual("youtube", urls.detect_platform("https://www.youtube.com/watch?v=x"))
+        self.assertEqual("linkedin", urls.detect_platform("https://www.linkedin.com/posts/u_slug-activity-1-ab"))
         self.assertEqual("youtube", urls.detect_platform("https://youtu.be/abc"))
 
     def test_unknown_returns_none(self):
@@ -38,3 +39,15 @@ class ExtractHandleTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LinkedInHandleTests(unittest.TestCase):
+    def test_profile_url(self):
+        self.assertEqual("acme", urls.extract_handle_from_url("https://www.linkedin.com/in/acme/", "linkedin"))
+
+    def test_post_url(self):
+        url = "https://www.linkedin.com/posts/acme_automation-activity-100-abcd"
+        self.assertEqual("acme", urls.extract_handle_from_url(url, "linkedin"))
+
+    def test_no_handle(self):
+        self.assertIsNone(urls.extract_handle_from_url("https://www.linkedin.com/feed/", "linkedin"))

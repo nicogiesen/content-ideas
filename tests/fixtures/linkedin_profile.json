@@ -1,0 +1,23 @@
+{
+  "success": true,
+  "name": "Acme Founder",
+  "image": "https://media.licdn.com/dms/image/acme.jpg",
+  "location": "Hamburg, Germany",
+  "followers": 12345,
+  "connections": "",
+  "about": "I automate businesses.",
+  "recentPosts": [
+    {
+      "title": "How we automated our invoicing end to end…",
+      "activityType": "Posted by Acme Founder",
+      "link": "https://www.linkedin.com/posts/acme_automation-activity-100-abcd",
+      "image": "https://static.licdn.com/aero-v1/sc/h/img"
+    },
+    {
+      "title": "Preview without a working post lookup…",
+      "activityType": "Posted by Acme Founder",
+      "link": "https://www.linkedin.com/posts/acme_fallback-activity-101-efgh",
+      "image": ""
+    }
+  ]
+}

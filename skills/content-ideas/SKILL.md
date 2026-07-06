@@ -99,7 +99,7 @@ run by checking whether `~/.config/content/.env` exists and contains
 Setup has three quick parts: an API key, **your** profile (built from your own
 channels), and the competitors you want to track. Only the key is required —
 the rest the skill bootstraps for you and you can refine any time. Nothing to
-install; one ScrapeCreators API key covers all four platforms — X, Instagram,
+install; one ScrapeCreators API key covers all five platforms — X, Instagram,
 TikTok, and YouTube (including transcripts).
 
 Show this as a normal message, then call `AskUserQuestion` (don't repeat the
@@ -108,7 +108,7 @@ welcome inside the modal):
 > I turn your social presence into a daily For You feed: I build a profile from
 > your own channels, track the competitors you pick, and surface what's
 > performing as content ideas backed by real engagement. I just need a
-> ScrapeCreators API key (one key covers all four platforms; 100 free calls, no
+> ScrapeCreators API key (one key covers all five platforms; 100 free calls, no
 > card).
 
 `AskUserQuestion` — "Add your ScrapeCreators API key?"

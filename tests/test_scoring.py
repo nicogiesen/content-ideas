@@ -38,6 +38,14 @@ class ScoringTests(unittest.TestCase):
         # 100 + 50 + 15 = 165
         self.assertAlmostEqual(165, score)
 
+    def test_linkedin_weighting(self):
+        score = score_engagement({
+            "platform": "linkedin",
+            "engagement": {"likes": 100, "comments": 10, "reposts": 5},
+        })
+        # 100 + 30 + 10 = 140
+        self.assertAlmostEqual(140, score)
+
     def test_unknown_platform_sums_numeric(self):
         score = score_engagement({"platform": "mystery", "engagement": {"a": 3, "b": 4, "c": "x"}})
         self.assertEqual(7, score)

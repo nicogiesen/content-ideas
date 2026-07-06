@@ -30,3 +30,17 @@ def parse_x_date(created_at):
         return dt.strftime("%Y-%m-%d")
     except (ValueError, TypeError):
         return None
+
+
+def parse_iso_date(value):
+    """Parse an ISO 8601 datetime string to YYYY-MM-DD, or None.
+
+    Format example: '2026-06-21T14:35:59.000+00:00' (a trailing 'Z' works too).
+    """
+    if not value:
+        return None
+    try:
+        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        return dt.strftime("%Y-%m-%d")
+    except (ValueError, TypeError):
+        return None

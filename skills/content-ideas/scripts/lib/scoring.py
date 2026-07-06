@@ -25,6 +25,11 @@ def score_engagement(post):
                 + 2 * e.get("saves", 0)
                 + 0.05 * e.get("views", 0))
 
+    if platform == "linkedin":
+        return (e.get("likes", 0)
+                + 3 * e.get("comments", 0)
+                + 2 * e.get("reposts", 0))
+
     if platform == "youtube":
         return (e.get("views", 0) * 0.1
                 + e.get("likes", 0)
